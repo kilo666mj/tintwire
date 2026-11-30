@@ -12,7 +12,7 @@ require (
 	go.michaelspost.com/oidcrp v0.4.5
 	go.michaelspost.com/pwa-kit v0.4.1
 	golang.org/x/crypto v0.59.0
-	modernc.org/sqlite v1.62.0
+	modernc.org/sqlite v1.63.0
 )
 
 require (
