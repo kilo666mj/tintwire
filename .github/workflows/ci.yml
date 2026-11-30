@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:17-bookworm
+        image: postgres:17-trixie
         env:
           POSTGRES_PASSWORD: tintwire-ci
         ports:
