@@ -21,6 +21,11 @@ url = "2"
 
 tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
 
+# Same versions Tauri links, for the WebKitGTK context-menu hook in main.rs.
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.18"
+webkit2gtk = "2.0"
+
 [profile.release]
 codegen-units = 1
 lto = true

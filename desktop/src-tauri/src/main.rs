@@ -97,6 +97,39 @@ fn show_main_window(app: &AppHandle) {
     }
 }
 
+/// WebKitGTK's stock "Copy Link Location" offers the link as text/uri-list
+/// ahead of plain text; Slack and other Electron apps then read it as a file
+/// list and paste nothing. Swap the item for one that copies plain text only.
+#[cfg(target_os = "linux")]
+fn copy_links_as_plain_text(window: &WebviewWindow) -> tauri::Result<()> {
+    use gtk::{gdk, gio};
+    use webkit2gtk::{
+        ContextMenuAction, ContextMenuExt, ContextMenuItem, ContextMenuItemExt, HitTestResultExt,
+        WebViewExt,
+    };
+    window.with_webview(|webview| {
+        webview.inner().connect_context_menu(|_, menu, _, hit| {
+            let Some(uri) = hit.link_uri() else {
+                return false;
+            };
+            for (position, item) in menu.items().into_iter().enumerate() {
+                if item.stock_action() != ContextMenuAction::CopyLinkToClipboard {
+                    continue;
+                }
+                let action = gio::SimpleAction::new("copy-link", None);
+                let uri = uri.clone();
+                action.connect_activate(move |_, _| {
+                    gtk::Clipboard::get(&gdk::SELECTION_CLIPBOARD).set_text(&uri);
+                });
+                menu.remove(&item);
+                let plain = ContextMenuItem::from_gaction(&action, "Copy Link Location", None);
+                menu.insert(&plain, position as i32);
+            }
+            false
+        });
+    })
+}
+
 fn navigate(window: &WebviewWindow, target: &str) -> Result<(), String> {
     let parsed = url::Url::parse(target).map_err(|error| error.to_string())?;
     window.navigate(parsed).map_err(|error| error.to_string())
@@ -383,6 +416,8 @@ fn main() {
                 .clone();
             if let Some(window) = handle.get_webview_window(MAIN_WINDOW) {
                 window.set_icon(icon.clone())?;
+                #[cfg(target_os = "linux")]
+                copy_links_as_plain_text(&window)?;
                 #[cfg(target_os = "linux")]
                 if running_under_hyprland() {
                     window.set_decorations(false)?;
