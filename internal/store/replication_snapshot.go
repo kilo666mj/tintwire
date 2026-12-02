@@ -80,6 +80,11 @@ func (s *Store) BuildReplicationSnapshot(ctx context.Context) (ReplicationSnapsh
 			_ = rows.Close()
 			return ReplicationSnapshot{}, err
 		}
+		// Drivers may return an empty BLOB as a non-nil slice. Absent JSON
+		// fields must encode as null for both the snapshot and its digest.
+		notification.Attachments = snapshotJSON(notification.Attachments)
+		notification.RawPayload = snapshotJSON(notification.RawPayload)
+		notification.Card = snapshotJSON(notification.Card)
 		snapshot.Notifications = append(snapshot.Notifications, notification)
 	}
 	if err := rows.Close(); err != nil {
@@ -174,6 +179,13 @@ func snapshotNotificationContentKey(value ReplicationSnapshotNotification) []byt
 
 func validSnapshotJSON(value json.RawMessage) bool {
 	return len(value) == 0 || json.Valid(value)
+}
+
+func snapshotJSON(value json.RawMessage) json.RawMessage {
+	if len(value) == 0 {
+		return nil
+	}
+	return value
 }
 
 func snapshotBytes(value json.RawMessage) []byte {
