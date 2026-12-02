@@ -4015,6 +4015,7 @@ dependencies = [
 name = "tintwire-desktop"
 version = "0.1.0"
 dependencies = [
+ "gtk",
  "serde",
  "serde_json",
  "tauri",
@@ -4026,6 +4027,7 @@ dependencies = [
  "tauri-plugin-store",
  "tauri-plugin-window-state",
  "url",
+ "webkit2gtk",
 ]
 
 [[package]]
