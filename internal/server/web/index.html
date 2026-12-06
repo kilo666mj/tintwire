@@ -54,7 +54,7 @@
   <aside class="command-sidebar">
     <a class="command-brand" href="/">
       <span class="command-mark" aria-hidden="true"><span class="command-signalmark"></span></span>
-      <span class="command-brand-copy"><strong>Tint<span>wire</span></strong><small>Signal console</small></span>
+      <span class="command-brand-copy"><strong>Tint<span>wire</span></strong></span>
     </a>
     <section class="channel-section" aria-labelledby="channel-list-label">
       <div class="channel-section-header">
@@ -92,7 +92,7 @@
   </aside>
   <div class="command-workspace">
     <header class="command-topbar">
-      <div><div class="command-eyebrow">Notification intelligence / live signals</div><h1 class="command-title">Signal <span>inbox</span></h1></div>
+      <h1 class="command-title">Inbox</h1>
       <div class="topbar-actions">
         <button id="read-button" class="read-button-primary" type="button" hidden>Mark all read</button>
         <div class="live-indicator" id="live-indicator" data-state="connecting"><span></span>Connecting</div>
@@ -101,7 +101,7 @@
     <main id="inbox" class="shell">
       <button id="mobile-channel-toggle" class="mobile-channel-toggle" type="button" aria-haspopup="dialog">Channels</button>
       <details id="filter-console" class="console-panel filter-console" open>
-        <summary class="panel-heading"><div><div class="section-label">Signal matrix</div><h2 id="feed-title">All notifications</h2></div><span class="panel-code">FILTERS</span></summary>
+        <summary class="panel-heading"><h2 id="feed-title">All notifications</h2><span class="filter-toggle">Filters</span></summary>
         <form id="inbox-filters" class="inbox-filters" role="search">
           <input id="inbox-search" name="q" type="search" placeholder="Search notifications…" aria-label="Search notifications">
           <select id="channel-filter" name="channel" aria-label="Filter by channel"><option value="">All channels</option></select>
@@ -145,7 +145,7 @@
 <dialog id="automation-dialog" class="automation-dialog" aria-labelledby="automation-dialog-title">
   <div class="automation-card">
     <div class="channel-dialog-heading">
-      <div><div class="section-label">Bots, webhooks &amp; actions</div><h2 id="automation-dialog-title">Integrations</h2></div>
+      <h2 id="automation-dialog-title">Integrations</h2>
       <button id="automation-close" class="alert-dialog-close" type="button" aria-label="Close automation management">×</button>
     </div>
     <p class="automation-copy">Credentials are shown once when created. Existing secrets cannot be recovered.</p>
@@ -194,7 +194,7 @@
 <dialog id="users-dialog" class="automation-dialog" aria-labelledby="users-dialog-title">
   <div class="automation-card">
     <div class="channel-dialog-heading">
-      <div><div class="section-label">Admin control plane</div><h2 id="users-dialog-title">Users &amp; access</h2></div>
+      <h2 id="users-dialog-title">Users &amp; access</h2>
       <button id="users-close" class="alert-dialog-close" type="button" aria-label="Close user management">×</button>
     </div>
     <p class="automation-copy">Pocket ID owns authentication. Tintwire controls installation roles, access, sessions, and private-channel membership.</p>
@@ -206,7 +206,7 @@
 <dialog id="channel-dialog" class="channel-dialog" aria-labelledby="channel-dialog-title">
   <div class="channel-dialog-card">
     <div class="channel-dialog-heading">
-      <div><div class="section-label">Signal routing</div><h2 id="channel-dialog-title">Channels</h2></div>
+      <h2 id="channel-dialog-title">Channels</h2>
       <button id="mobile-channel-sort-button" class="channel-sort-button" type="button" aria-pressed="false">Unread first</button>
       <button id="mobile-channel-edit-button" class="channel-create-button" type="button" hidden>Edit selected</button>
       <button id="channel-dialog-close" class="alert-dialog-close" type="button" aria-label="Close channels">×</button>
@@ -217,7 +217,7 @@
 <dialog id="create-channel-dialog" class="channel-dialog" aria-labelledby="create-channel-dialog-title">
   <div class="channel-dialog-card">
     <div class="channel-dialog-heading">
-      <div><div class="section-label">Channel setup</div><h2 id="create-channel-dialog-title">Create channel</h2></div>
+      <h2 id="create-channel-dialog-title">Create channel</h2>
       <button id="create-channel-dialog-close" class="alert-dialog-close" type="button" aria-label="Close channel setup">×</button>
     </div>
     <form id="create-channel-form" class="channel-form">
@@ -246,7 +246,7 @@
 <dialog id="alert-dialog" class="alert-dialog" aria-labelledby="alert-dialog-title">
   <div class="alert-dialog-card">
     <div class="alert-dialog-heading">
-      <div><div class="section-label">Device delivery</div><h2 id="alert-dialog-title">Mobile alerts</h2></div>
+      <h2 id="alert-dialog-title">Mobile alerts</h2>
       <button id="alert-dialog-close" class="alert-dialog-close" type="button" aria-label="Close mobile alert setup">×</button>
     </div>
     <p id="alert-setup-copy" class="alert-setup-copy">Checking this device…</p>
@@ -277,7 +277,7 @@
 </dialog>
 <dialog id="saved-view-dialog" class="channel-dialog">
   <form id="saved-view-form" class="channel-dialog-card">
-    <div class="channel-dialog-heading"><div><div class="section-label">Combined feed</div><h2>Save a view</h2></div><button id="saved-view-close" class="alert-dialog-close" type="button" aria-label="Close">×</button></div>
+    <div class="channel-dialog-heading"><h2>Save a view</h2><button id="saved-view-close" class="alert-dialog-close" type="button" aria-label="Close">×</button></div>
     <div class="channel-form">
       <label><span>Name</span><input id="saved-view-name" maxlength="40" value="News" required></label>
       <label><span>Channels</span><select id="saved-view-channels" multiple size="8" required></select></label>
