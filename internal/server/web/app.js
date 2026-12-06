@@ -2746,9 +2746,21 @@ async function handleChannelMessageEvent(event) {
   });
 }
 
+// The indicator follows the event stream: EventSource retries by itself, so an
+// error means the feed is down until the next open.
+function setLiveState(state) {
+  const indicator = document.querySelector("#live-indicator");
+  if (!indicator?.lastChild) return;
+  indicator.dataset.state = state;
+  indicator.lastChild.textContent = { live: "Live feed", connecting: "Connecting", offline: "Reconnecting" }[state];
+}
+
 function connectEvents() {
   if (events) events.close();
+  setLiveState("connecting");
   events = new EventSource("/api/v1/events");
+  events.onopen = () => setLiveState("live");
+  events.onerror = () => setLiveState("offline");
   events.addEventListener("notification", () => {
     window.TintwireWorkflows?.pollDesktop?.();
     refreshInboxState(true);
