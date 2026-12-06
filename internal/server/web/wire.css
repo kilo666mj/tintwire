@@ -22,7 +22,7 @@
   --bg:#070b14;--panel:#0e1522;--panel-hi:#152033;
   --line:#1c2a3d;--line-hot:#2f425b;
   --muted:#8a9bb0;--text:#e8f3fb;
-  --accent:#2dd4bf;--cyan:#2dd4bf;--violet:#71a7ff;
+  --accent:#2dd4bf;--cyan:#2dd4bf;
   --danger:#fb7185;--warning:#fbbf24;--good:#34d399;
   --shadow:0 1px 0 rgba(0,0,0,.35);
   --wire-sidebar:#050811;--wire-hover:#152033;--wire-faint:#5d6d82;
@@ -36,18 +36,15 @@
 /* Surfaces: no gradients, grid overlay or glow. */
 :root[data-skin="wire"],:root[data-skin="wire"] body{background:var(--bg)}
 :root[data-skin="wire"] body{font-family:var(--wire-body);font-size:15px}
-:root[data-skin="wire"] body::before,:root[data-skin="wire"] body::after{content:none}
 :root[data-skin="wire"] code{font-family:var(--wire-mono);background:rgba(232,243,251,.07);border:0;border-radius:4px;color:var(--text)}
 
 /* Sidebar */
 :root[data-skin="wire"] .command-sidebar{background:var(--wire-sidebar);border-right-color:var(--line)}
-:root[data-skin="wire"] .command-mark{background:none;border:0;box-shadow:none}
-:root[data-skin="wire"] .command-signalmark,:root[data-skin="wire"] .command-signalmark::before{filter:none;box-shadow:none}
+:root[data-skin="wire"] .command-mark{background:none;border:0}
 :root[data-skin="wire"] .command-signalmark::after{opacity:.25}
 :root[data-skin="wire"] .command-brand strong{font:800 20px/1 var(--wire-display);letter-spacing:-.02em}
 :root[data-skin="wire"] .command-brand strong span{color:inherit}
-:root[data-skin="wire"] .command-brand small{display:none}
-:root[data-skin="wire"] .command-nav-label,:root[data-skin="wire"] .section-label{color:var(--muted);font:700 13px var(--wire-display);letter-spacing:0;text-transform:none}
+:root[data-skin="wire"] .command-nav-label{color:var(--muted);font:700 13px var(--wire-display);letter-spacing:0;text-transform:none}
 :root[data-skin="wire"] .channel-item{color:var(--muted);font:500 13px var(--wire-body);border-radius:8px}
 /* Unread rows stand out: bright bold name and a teal count. Read rows recede. */
 :root[data-skin="wire"] .channel-item:has(.channel-unread){color:var(--text);font-weight:700}
@@ -74,7 +71,7 @@
 
 /* Header. The filter panel's heading ("All notifications" or the channel
    name) becomes the page title; Sentinel's decorative title is hidden. */
-:root[data-skin="wire"] .command-eyebrow,:root[data-skin="wire"] .command-title{display:none}
+:root[data-skin="wire"] .command-title{display:none}
 :root[data-skin="wire"] .command-topbar{justify-content:flex-end}
 :root[data-skin="wire"] .live-indicator{background:none;border:0;color:var(--muted);font:500 13px var(--wire-body);letter-spacing:0;text-transform:none;padding:0}
 :root[data-skin="wire"] .live-indicator span{box-shadow:none;width:7px;height:7px}
@@ -82,9 +79,7 @@
 :root[data-skin="wire"] .read-button-primary:hover{background:var(--wire-hover);box-shadow:none}
 :root[data-skin="wire"] .console-panel{background:none;border:0;box-shadow:none;border-radius:0;padding:0}
 :root[data-skin="wire"] .panel-heading h2{font:800 32px/1.1 var(--wire-display);letter-spacing:-.025em}
-:root[data-skin="wire"] .panel-heading .section-label{display:none}
-:root[data-skin="wire"] .panel-code{color:var(--muted);border-color:var(--line-hot);font:600 11px var(--wire-body);letter-spacing:0}
-@media(min-width:701px){:root[data-skin="wire"] .filter-console>.panel-heading .panel-code{display:none}}
+:root[data-skin="wire"] .filter-toggle{color:var(--muted);border-color:var(--line-hot);font:600 11px var(--wire-body);letter-spacing:0}
 :root[data-skin="wire"] .inbox-filters input,:root[data-skin="wire"] .inbox-filters select,:root[data-skin="wire"] .command-box input,:root[data-skin="wire"] .row-controls input{background-color:var(--panel);border-color:var(--line-hot);border-radius:8px;font-family:var(--wire-body)}
 :root[data-skin="wire"] .inbox-filters input:focus,:root[data-skin="wire"] .inbox-filters select:focus,:root[data-skin="wire"] .command-box input:focus,:root[data-skin="wire"] .row-controls input:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(45,212,191,.25)}
 
@@ -148,7 +143,7 @@
 :root[data-skin="wire"] .card-inbox-button:hover{background:none;border-color:transparent;color:var(--text);text-decoration:underline}
 
 /* Dialogs, login and toasts: flat panels. */
-:root[data-skin="wire"] .alert-dialog-card,:root[data-skin="wire"] .channel-dialog-card,:root[data-skin="wire"] .automation-card,:root[data-skin="wire"] .login-card{background:var(--panel);border:1px solid var(--line-hot);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.55);backdrop-filter:none;-webkit-backdrop-filter:none}
+:root[data-skin="wire"] .alert-dialog-card,:root[data-skin="wire"] .channel-dialog-card,:root[data-skin="wire"] .automation-card,:root[data-skin="wire"] .login-card{background:var(--panel);border:1px solid var(--line-hot);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
 :root[data-skin="wire"] .channel-dialog-heading h2,:root[data-skin="wire"] .alert-dialog-heading h2,:root[data-skin="wire"] .login-card h2{font:800 22px/1.2 var(--wire-display);letter-spacing:-.015em}
 :root[data-skin="wire"] .login-card button{background:var(--accent);border-color:var(--accent);color:var(--wire-brand-ink)}
 :root[data-skin="wire"] .login-card input{background:var(--bg);border-color:var(--line-hot)}
