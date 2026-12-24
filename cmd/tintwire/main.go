@@ -34,6 +34,7 @@ func run() error {
 	hookID := flag.String("hook-id", os.Getenv("TINTWIRE_HOOK_ID"), "Mattermost webhook token to bootstrap")
 	channel := flag.String("channel", envOr("TINTWIRE_CHANNEL", "general"), "channel for the bootstrapped webhook")
 	vapidContact := flag.String("vapid-contact", os.Getenv("TINTWIRE_VAPID_CONTACT"), "public email, mailto:, or HTTPS contact for Web Push")
+	homeAssistant := flag.String("home-assistant", os.Getenv("TINTWIRE_HOME_ASSISTANT"), "JSON object that sends one saved view's mobile alerts through Home Assistant; contains a credential, so prefer the environment variable")
 	readerUsername := flag.String("reader-username", envOr("TINTWIRE_READER_USERNAME", "admin"), "bootstrap reader username")
 	readerPassword := flag.String("reader-password", os.Getenv("TINTWIRE_READER_PASSWORD"), "bootstrap reader password; enables reader authentication")
 	actionKey := flag.String("action-key", os.Getenv("TINTWIRE_ACTION_KEY"), "base64-encoded 32-byte key for encrypting action credentials")
@@ -119,7 +120,7 @@ func run() error {
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
-	handler, err := server.NewWithOptions(db, server.Options{BackgroundContext: ctx, ImageProxySources: *imageProxySources, VAPIDContact: *vapidContact, AuthRequired: authRequired, ActionKey: *actionKey, PublicURL: *publicURL, OAuthIssuer: *oauthIssuer, OAuthResource: *oauthResource, OAuthScope: *oauthScope, SwitchboardOAuthSubject: *switchboardOAuthSubject, OIDCClientID: *oidcClientID, OIDCRedirectURL: *oidcRedirectURL, Consensus: serverConsensus, ControlProxyPort: *controlProxyPort})
+	handler, err := server.NewWithOptions(db, server.Options{BackgroundContext: ctx, ImageProxySources: *imageProxySources, VAPIDContact: *vapidContact, HomeAssistant: *homeAssistant, AuthRequired: authRequired, ActionKey: *actionKey, PublicURL: *publicURL, OAuthIssuer: *oauthIssuer, OAuthResource: *oauthResource, OAuthScope: *oauthScope, SwitchboardOAuthSubject: *switchboardOAuthSubject, OIDCClientID: *oidcClientID, OIDCRedirectURL: *oidcRedirectURL, Consensus: serverConsensus, ControlProxyPort: *controlProxyPort})
 	if err != nil {
 		return fmt.Errorf("initialize HTTP server: %w", err)
 	}

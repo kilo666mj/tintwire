@@ -77,6 +77,7 @@ times within the delivery deadline, waiting one then two seconds. Permanent
 errors are not retried; HTTP 404/410 removes the expired subscription. Subscription
 ownership, reader access, and preferences are checked again before retries.
 `provider_accepted` means provider acceptance, not proof of device receipt.
+Alerts sent through [Home Assistant](HOME_ASSISTANT.md) have their own outcomes.
 Desktop acknowledgements are client reports, not proof a banner was displayed.
 
 Desktop alerts have a dedicated cursor-based database feed. They do not depend

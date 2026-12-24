@@ -108,6 +108,9 @@ choose all alerts, critical native-card alerts only, or muted delivery for each
 visible channel from the Mobile alerts dialog; the preference applies to all of
 that reader's subscribed devices.
 
+To get a **Mark read** button on iPhone and Apple Watch, one saved view can be
+delivered through [Home Assistant](HOME_ASSISTANT.md) instead.
+
 ## Notification tools
 
 [Notification workflows](NOTIFICATION_WORKFLOWS.md) documents quiet hours,
