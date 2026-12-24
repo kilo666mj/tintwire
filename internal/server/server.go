@@ -75,6 +75,7 @@ type Options struct {
 	ImageProxySources string
 
 	VAPIDContact     string
+	HomeAssistant    string
 	AuthRequired     bool
 	ActionKey        string
 	PublicURL        string
@@ -274,6 +275,19 @@ func NewWithOptions(data *store.Store, options Options) (http.Handler, error) {
 	if push != nil {
 		push.origin = publicURL
 	}
+	homeAssistant, err := newHomeAssistantNotifier(options.HomeAssistant, data, publicURL, func(raw string) bool {
+		_, _, ok := images.resolve(raw)
+		return ok
+	})
+	if err != nil {
+		return nil, err
+	}
+	if homeAssistant != nil {
+		if push == nil || !options.AuthRequired {
+			return nil, errors.New("home assistant delivery requires web push and reader authentication")
+		}
+		push.homeAssistant = homeAssistant
+	}
 	if options.OAuthResource == "" && publicURL != nil {
 		options.OAuthResource = strings.TrimSuffix(publicURL.String(), "/") + "/mcp"
 	}
@@ -368,6 +382,7 @@ func NewWithOptions(data *store.Store, options Options) (http.Handler, error) {
 	mux.HandleFunc("POST /api/v1/notifications/read", s.requireReader(s.requireControlAuthority(s.markAllRead)))
 	mux.HandleFunc("POST /api/v1/channels/{id}/read", s.requireReader(s.requireControlAuthority(s.markChannelRead)))
 	mux.HandleFunc("POST /api/v1/notifications/{id}/inbox", s.requireReader(s.requireControlAuthority(s.updateNotificationInbox)))
+	mux.HandleFunc("POST /api/v1/notification-actions/read", s.requireControlLease(s.requireControlAuthority(s.redeemReadToken)))
 	mux.HandleFunc("GET /api/v1/notifications/{id}/events", s.requireReader(s.notificationEvents))
 	mux.HandleFunc("POST /api/v1/notifications/{id}/state", s.requireReader(s.setNotificationState))
 	mux.HandleFunc("POST /api/v1/notifications/{id}/approval", s.requireReader(s.setMattermostApproval))

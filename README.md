@@ -85,6 +85,7 @@ boundary; production authentication also requires the exact browser origin in
 - [Agent conversations and remote control](docs/AGENT_CONVERSATIONS.md)
 - [Client behavior](docs/CLIENTS.md)
 - [Notification workflows](docs/NOTIFICATION_WORKFLOWS.md)
+- [Home Assistant mobile alerts](docs/HOME_ASSISTANT.md)
 - [Client validation checklist](docs/CLIENT_VALIDATION.md)
 - [Desktop release policy](docs/DESKTOP_RELEASES.md)
 - [Mattermost channel parity](docs/MATTERMOST_CHANNEL_PARITY.md)

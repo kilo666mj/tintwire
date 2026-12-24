@@ -11,6 +11,7 @@ import (
 	"log/slog"
 	"net/http"
 	"net/url"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -33,6 +34,8 @@ type pushService struct {
 	contact      string
 	client       *http.Client
 	origin       *url.URL
+
+	homeAssistant *homeAssistantNotifier
 }
 
 type pushPayload struct {
@@ -213,6 +216,12 @@ func (p *pushService) deliver(notification store.Notification) {
 		slog.Error("load push recipients", "error", err)
 		return
 	}
+	// The Home Assistant recipient may have no web push subscription at all.
+	if p.homeAssistant != nil {
+		if user, ok := p.homeAssistant.recipient(ctx, notification.ID); ok && !slices.ContainsFunc(users, func(u store.User) bool { return u.ID == user.ID }) {
+			users = append(users, user)
+		}
+	}
 	jobs := make(chan store.User)
 	var workers sync.WaitGroup
 	for range min(maxConcurrentPushDeliveries, len(users)) {
@@ -324,6 +333,7 @@ func (p *pushService) deliverToUser(ctx context.Context, n store.Notification, u
 		p.recordDelivery(ctx, n.ID, user.ID, "", reason, 0)
 		return
 	}
+	viaHomeAssistant := p.deliverHomeAssistant(ctx, n, user)
 	subs, err := p.store.UserSubscriptions(ctx, user.ID)
 	if err != nil {
 		return
@@ -333,8 +343,34 @@ func (p *pushService) deliverToUser(ctx context.Context, n store.Notification, u
 		return
 	}
 	for _, sub := range subs {
+		if viaHomeAssistant && isApplePushEndpoint(sub.Endpoint) {
+			p.recordDelivery(ctx, n.ID, user.ID, sub.Endpoint, "replaced_by_home_assistant", 0)
+			continue
+		}
 		p.sendRecorded(ctx, payload, n.State, sub, n.ID)
 	}
+}
+
+// deliverHomeAssistant reports whether Home Assistant accepted the alert. On
+// failure the caller's web push is the fallback, so an outage loses only the
+// action button.
+func (p *pushService) deliverHomeAssistant(ctx context.Context, n store.Notification, user store.User) bool {
+	if p.homeAssistant == nil || !p.homeAssistant.matches(ctx, n, user) {
+		return false
+	}
+	attempt, err := p.homeAssistant.send(ctx, n, user.ID)
+	outcome := "home_assistant_accepted"
+	if err != nil {
+		outcome = "home_assistant_failed"
+		slog.Warn("home assistant delivery failed; using web push", "error", err)
+	}
+	p.recordDelivery(ctx, n.ID, user.ID, p.homeAssistant.endpoint, outcome, attempt)
+	return err == nil
+}
+
+func isApplePushEndpoint(endpoint string) bool {
+	parsed, err := url.Parse(endpoint)
+	return err == nil && strings.EqualFold(parsed.Hostname(), applePushHost)
 }
 
 func (p *pushService) recordDelivery(ctx context.Context, id, userID, endpoint, outcome string, attempt int) {
