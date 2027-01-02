@@ -8,7 +8,7 @@ require (
 	github.com/go-jose/go-jose/v4 v4.1.9
 	github.com/hashicorp/raft v1.8.0
 	github.com/hashicorp/raft-boltdb/v2 v2.4.2
-	github.com/jackc/pgx/v5 v5.14.0
+	github.com/jackc/pgx/v5 v5.14.1
 	go.michaelspost.com/oidcrp v0.4.6
 	go.michaelspost.com/pwa-kit v0.4.1
 	golang.org/x/crypto v0.62.0
